@@ -37,11 +37,13 @@ export function ProductFormModal({
   const [heightCm, setHeightCm] = useState(String(product?.height_cm ?? 6));
   const [careGuide, setCareGuide] = useState(product?.care_guide || "");
   const [sizeGuide, setSizeGuide] = useState(product?.size_guide || "");
-  const [featured, setFeatured] = useState(Boolean(product?.featured));
+  const [featured, setFeatured] = useState(
+    product ? Boolean(product.featured) : true
+  );
   const [bestSeller, setBestSeller] = useState(Boolean(product?.best_seller));
   const [isPromo, setIsPromo] = useState(Boolean(product?.is_promo));
   const [images, setImages] = useState<string[]>(
-    product?.images?.length ? product.images : ["/images/lingerie-editorial.jpg"]
+    product?.images?.length ? product.images : []
   );
   const [variants, setVariants] = useState<
     Array<Omit<ProductVariant, "id" | "product_id"> & { id?: string }>
@@ -81,6 +83,7 @@ export function ProductFormModal({
       }
     } finally {
       setUploading(false);
+      e.target.value = "";
     }
   };
 

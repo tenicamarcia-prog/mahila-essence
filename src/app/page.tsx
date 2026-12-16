@@ -54,7 +54,8 @@ export default async function HomePage() {
     getAllProducts(),
     getStoreSettings(),
   ]);
-  const featured = products.filter((p) => p.featured).slice(0, 4);
+  const featuredList = products.filter((p) => p.featured);
+  const featured = (featuredList.length > 0 ? featuredList : products).slice(0, 8);
   const bestSellers = products.filter((p) => p.best_seller).slice(0, 4);
 
   return (

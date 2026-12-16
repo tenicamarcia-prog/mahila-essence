@@ -1,14 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { createProduct, getAllProducts } from "@/lib/db";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { slugify } from "@/lib/format";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const includeInactive = searchParams.get("all") === "true";
     const products = await getAllProducts(includeInactive);
-    return NextResponse.json({ products });
+    return NextResponse.json(
+      { products },
+      { headers: { "Cache-Control": "no-store, max-age=0" } }
+    );
   } catch (err) {
     console.error("GET /api/products error:", err);
     return NextResponse.json(
@@ -52,6 +58,10 @@ export async function POST(req: NextRequest) {
       tags: Array.isArray(body.tags) ? body.tags : [],
       variants: Array.isArray(body.variants) ? body.variants : [],
     });
+    revalidatePath("/");
+    revalidatePath("/catalogo");
+    revalidatePath(`/produto/${product.slug}`);
+    revalidatePath("/produto/[slug]", "page");
     return NextResponse.json({ product }, { status: 201 });
   } catch (err) {
     console.error("POST /api/products error:", err);

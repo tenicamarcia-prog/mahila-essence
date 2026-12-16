@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { deleteProduct, getProductById, updateProduct } from "@/lib/db";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(
   _req: NextRequest,
@@ -11,7 +14,10 @@ export async function GET(
   if (!product) {
     return NextResponse.json({ error: "Produto não encontrado." }, { status: 404 });
   }
-  return NextResponse.json({ product });
+  return NextResponse.json(
+    { product },
+    { headers: { "Cache-Control": "no-store, max-age=0" } }
+  );
 }
 
 export async function PATCH(
@@ -28,6 +34,10 @@ export async function PATCH(
   if (!updated) {
     return NextResponse.json({ error: "Produto não encontrado." }, { status: 404 });
   }
+  revalidatePath("/");
+  revalidatePath("/catalogo");
+  revalidatePath(`/produto/${updated.slug}`);
+  revalidatePath("/produto/[slug]", "page");
   return NextResponse.json({ product: updated });
 }
 
@@ -44,5 +54,8 @@ export async function DELETE(
   if (!deleted) {
     return NextResponse.json({ error: "Produto não encontrado." }, { status: 404 });
   }
+  revalidatePath("/");
+  revalidatePath("/catalogo");
+  revalidatePath("/produto/[slug]", "page");
   return NextResponse.json({ success: true });
 }

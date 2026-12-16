@@ -28,11 +28,16 @@ export function CatalogClient({
   initialQuery = "",
   initialPromo = false,
 }: CatalogClientProps) {
+  const maxAvailablePrice = useMemo(() => {
+    const highest = products.reduce((acc, p) => Math.max(acc, p.price), 0);
+    return Math.max(600, Math.ceil(highest / 50) * 50);
+  }, [products]);
+
   const [search, setSearch] = useState(initialQuery);
   const [category, setCategory] = useState<string>(initialCategory || "all");
   const [selectedSize, setSelectedSize] = useState<string>("");
   const [selectedColor, setSelectedColor] = useState<string>("");
-  const [maxPrice, setMaxPrice] = useState<number>(600);
+  const [maxPrice, setMaxPrice] = useState<number>(maxAvailablePrice);
   const [onlyPromo, setOnlyPromo] = useState<boolean>(initialPromo);
   const [sortBy, setSortBy] = useState<string>("featured");
 
@@ -87,7 +92,7 @@ export function CatalogClient({
     setCategory("all");
     setSelectedSize("");
     setSelectedColor("");
-    setMaxPrice(600);
+    setMaxPrice(maxAvailablePrice);
     setOnlyPromo(false);
   };
 
@@ -180,7 +185,7 @@ export function CatalogClient({
               <input
                 type="range"
                 min={80}
-                max={600}
+                max={maxAvailablePrice}
                 step={20}
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(Number(e.target.value))}

@@ -93,6 +93,20 @@ function saveLocalStore(store: LocalStore): void {
   }
 }
 
+const LEGACY_IMAGE_MAP: Record<string, string> = {
+  "/images/lingerie.jpg": "/images/lingerie-editorial.jpg",
+  "/images/wellness.jpg": "/images/wellness-editorial.jpg",
+  "/images/perfumaria.jpg": "/images/perfumaria-editorial.jpg",
+  "/images/hero.jpg": "/images/hero-editorial.jpg",
+};
+
+function normalizeProductImages(images: unknown): string[] {
+  if (!Array.isArray(images)) return [];
+  return images
+    .filter((img): img is string => typeof img === "string" && img.trim().length > 0)
+    .map((img) => LEGACY_IMAGE_MAP[img.trim()] || img.trim());
+}
+
 // ============================================================================
 // PRODUCTS
 // ============================================================================
@@ -103,6 +117,7 @@ export async function getAllProducts(includeInactive = false): Promise<Product[]
       let query = supabase
         .from("products")
         .select("*, variants:product_variants(*)")
+        .order("updated_at", { ascending: false })
         .order("created_at", { ascending: false });
       if (!includeInactive) {
         query = query.eq("active", true);
@@ -114,7 +129,7 @@ export async function getAllProducts(includeInactive = false): Promise<Product[]
           price: Number(p.price),
           compare_at_price: p.compare_at_price ? Number(p.compare_at_price) : null,
           pix_discount_percent: Number(p.pix_discount_percent ?? 5),
-          images: Array.isArray(p.images) ? p.images : [],
+          images: normalizeProductImages(p.images),
           variants: (p.variants || []).map((v: ProductVariant) => ({
             ...v,
             stock: Number(v.stock),
@@ -124,7 +139,13 @@ export async function getAllProducts(includeInactive = false): Promise<Product[]
     }
   }
   const store = ensureLocalStore();
-  return includeInactive ? store.products : store.products.filter((p) => p.active);
+  const list = includeInactive
+    ? store.products
+    : store.products.filter((p) => p.active);
+  return list.map((p) => ({
+    ...p,
+    images: normalizeProductImages(p.images),
+  }));
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
@@ -188,7 +209,10 @@ export async function updateProduct(
       if (Object.keys(productFields).length > 0) {
         const { error } = await supabase
           .from("products")
-          .update(productFields)
+          .update({
+            ...productFields,
+            updated_at: new Date().toISOString(),
+          })
           .eq("id", id);
         if (error) throw new Error(error.message);
       }
