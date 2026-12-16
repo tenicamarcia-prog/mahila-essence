@@ -100,11 +100,39 @@ const LEGACY_IMAGE_MAP: Record<string, string> = {
   "/images/hero.jpg": "/images/hero-editorial.jpg",
 };
 
-function normalizeProductImages(images: unknown): string[] {
-  if (!Array.isArray(images)) return [];
-  return images
-    .filter((img): img is string => typeof img === "string" && img.trim().length > 0)
-    .map((img) => LEGACY_IMAGE_MAP[img.trim()] || img.trim());
+const GENERIC_PLACEHOLDER_IMAGES = new Set([
+  ...Object.keys(LEGACY_IMAGE_MAP),
+  ...Object.values(LEGACY_IMAGE_MAP),
+]);
+
+const SEED_ILLUSTRATIVE_IMAGES: Record<string, string[]> = {
+  "oleo-massagem-beijavel-baunilha-ambar": ["/images/prod-oleo-baunilha.jpg"],
+  "vela-massagem-aromaterapia-santal": ["/images/prod-vela-santal.jpg"],
+  "vibrador-aura-pulse-silicone-medico": ["/images/prod-aura-pulse.jpg"],
+  "bullet-lumiere-rose-gold-compacto": ["/images/prod-bullet-lumiere.jpg"],
+  "algema-venda-cetim-bronze-luxe": ["/images/prod-kit-cetim.jpg"],
+  "caixa-ritual-mahila-noite-completa": [
+    "/images/prod-box-ritual.jpg",
+    "/images/prod-vela-santal.jpg",
+    "/images/prod-oleo-baunilha.jpg",
+  ],
+};
+
+function normalizeProductImages(images: unknown, slug?: string): string[] {
+  const cleaned = Array.isArray(images)
+    ? images
+        .filter((img): img is string => typeof img === "string" && img.trim().length > 0)
+        .map((img) => LEGACY_IMAGE_MAP[img.trim()] || img.trim())
+    : [];
+
+  const hasOnlyGenericPlaceholders =
+    cleaned.length === 0 || cleaned.every((img) => GENERIC_PLACEHOLDER_IMAGES.has(img));
+
+  if (hasOnlyGenericPlaceholders && slug && SEED_ILLUSTRATIVE_IMAGES[slug]) {
+    return SEED_ILLUSTRATIVE_IMAGES[slug];
+  }
+
+  return cleaned;
 }
 
 // ============================================================================
@@ -129,7 +157,7 @@ export async function getAllProducts(includeInactive = false): Promise<Product[]
           price: Number(p.price),
           compare_at_price: p.compare_at_price ? Number(p.compare_at_price) : null,
           pix_discount_percent: Number(p.pix_discount_percent ?? 5),
-          images: normalizeProductImages(p.images),
+          images: normalizeProductImages(p.images, p.slug),
           variants: (p.variants || []).map((v: ProductVariant) => ({
             ...v,
             stock: Number(v.stock),
@@ -144,7 +172,7 @@ export async function getAllProducts(includeInactive = false): Promise<Product[]
     : store.products.filter((p) => p.active);
   return list.map((p) => ({
     ...p,
-    images: normalizeProductImages(p.images),
+    images: normalizeProductImages(p.images, p.slug),
   }));
 }
 

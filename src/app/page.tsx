@@ -142,8 +142,8 @@ export default async function HomePage() {
       </section>
 
       {/* ATALHOS CIRCULARES ESTILO DESTAQUES */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-        <div className="flex items-center justify-center gap-6 sm:gap-10 overflow-x-auto pb-2">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+        <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-10">
           {HIGHLIGHTS.map((item) => {
             const Icon = item.icon;
             return (

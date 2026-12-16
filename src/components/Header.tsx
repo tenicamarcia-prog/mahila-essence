@@ -49,8 +49,8 @@ export function Header() {
 
       {/* Navegação principal */}
       <div className="backdrop-blur-md bg-[#FAF6F2]/92 dark:bg-[#18110D]/92 border-b border-brand">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               onClick={() => setMobileMenuOpen((v) => !v)}
               className="lg:hidden p-2 rounded-lg hover:bg-[#F2E9E1] dark:hover:bg-[#241A14]"
