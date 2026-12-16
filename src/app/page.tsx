@@ -20,31 +20,31 @@ const HIGHLIGHTS = [
   {
     label: "Lingeries",
     href: "/catalogo?categoria=lingeries",
-    image: "/images/lingerie-editorial.jpg",
+    image: "/images/lingeries/corset-rubi-1.jpg",
     icon: Heart,
   },
   {
     label: "Vibradores",
     href: "/catalogo?categoria=vibradores",
-    image: "/images/wellness-editorial.jpg",
+    image: "/images/sexshop/magic-rose-2.jpg",
     icon: Sparkles,
   },
   {
     label: "Perfumaria",
     href: "/catalogo?categoria=perfumaria",
-    image: "/images/perfumaria-editorial.jpg",
+    image: "/images/sexshop/yummy-geis.jpg",
     icon: Droplets,
   },
   {
     label: "Kits & Presentes",
     href: "/catalogo?categoria=kits",
-    image: "/images/hero-editorial.jpg",
+    image: "/images/sexshop/kit-bdsm-pink.jpg",
     icon: Gift,
   },
   {
     label: "Promoções",
     href: "/catalogo?promo=true",
-    image: "/images/lingerie-editorial.jpg",
+    image: "/images/lingeries/corset-cacau-1.jpg",
     icon: Percent,
   },
 ];
