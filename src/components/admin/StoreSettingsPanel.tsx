@@ -665,6 +665,62 @@ export function StoreSettingsPanel() {
               Finalizar pelo WhatsApp
             </label>
           </div>
+
+          <div className="pt-3 border-t border-brand space-y-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#8C6239]">
+                Chave Pix Direta da Loja (Opcional — Taxa Zero)
+              </p>
+              <p className="text-[11px] text-muted-brand mt-0.5">
+                Preencha sua chave Pix (CPF, CNPJ, e-mail, telefone ou aleatória)
+                para o site gerar QR Code Pix direto para sua conta sem precisar de
+                Asaas. Se preferir enviar a chave manualmente no WhatsApp, deixe em
+                branco.
+              </p>
+            </div>
+            <div>
+              <label className="block text-xs font-medium mb-1">
+                Sua Chave Pix
+              </label>
+              <input
+                type="text"
+                value={form.direct_pix_key || ""}
+                onChange={(e) => updateField("direct_pix_key", e.target.value)}
+                placeholder="Ex.: mahilaessence2026@gmail.com ou seu CPF/telefone"
+                className="w-full px-3.5 py-2.5 rounded-xl surface-elevated text-sm outline-none"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-medium mb-1">
+                  Nome do Titular Pix
+                </label>
+                <input
+                  type="text"
+                  value={form.direct_pix_holder || ""}
+                  onChange={(e) =>
+                    updateField("direct_pix_holder", e.target.value)
+                  }
+                  placeholder="Ex.: MARCIA CARDOSO"
+                  className="w-full px-3.5 py-2 rounded-xl surface-elevated text-xs outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium mb-1">
+                  Cidade do Titular
+                </label>
+                <input
+                  type="text"
+                  value={form.direct_pix_city || ""}
+                  onChange={(e) =>
+                    updateField("direct_pix_city", e.target.value)
+                  }
+                  placeholder="Ex.: SAO PAULO"
+                  className="w-full px-3.5 py-2 rounded-xl surface-elevated text-xs outline-none"
+                />
+              </div>
+            </div>
+          </div>
         </section>
 
         <section className="surface-card rounded-2xl p-6 space-y-4">

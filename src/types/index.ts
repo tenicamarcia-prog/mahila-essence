@@ -180,6 +180,9 @@ export interface StoreSettings {
   enable_pix: boolean;
   enable_card: boolean;
   enable_whatsapp: boolean;
+  direct_pix_key?: string;
+  direct_pix_holder?: string;
+  direct_pix_city?: string;
   // Cores
   color_bg: string;
   color_card: string;

@@ -213,33 +213,71 @@ export default function CheckoutPage() {
     setError("");
 
     if (paymentMethod === "whatsapp") {
-      const itemsText = items
-        .map(
-          (i) =>
-            `• ${i.quantity}x ${i.product.name} (${formatVariantLabel(i.variant)}) — ${formatBRL((i.variant.price_override ?? i.product.price) * i.quantity)}`
-        )
-        .join("\n");
+      setSubmitting(true);
+      try {
+        const res = await fetch("/api/checkout/whatsapp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            customer: { name, email, cpf, phone },
+            shipping: {
+              cep,
+              street,
+              number,
+              complement,
+              neighborhood,
+              city,
+              state: stateUf.toUpperCase(),
+              method: chosenShipping?.name || "PAC Correios",
+              cost: shippingCost,
+            },
+            items: buildOrderItemsPayload(),
+            couponCode: appliedCoupon?.code || null,
+          }),
+        });
+        const data = await res.json();
+        const protocol = data?.order?.protocol || "";
 
-      const msg = [
-        `Olá, *Mahila Essence*! Gostaria de finalizar meu pedido:`,
-        ``,
-        `*Itens:*`,
-        itemsText,
-        ``,
-        appliedCoupon ? `*Cupom:* ${appliedCoupon.code} (-${formatBRL(couponDiscount)})` : null,
-        `*Frete:* ${chosenShipping?.name} (${shippingCost === 0 ? "Grátis" : formatBRL(shippingCost)})`,
-        `*Total:* ${formatBRL(afterCoupon + shippingCost)} (ou ${formatBRL(pixPrice + shippingCost)} no Pix)`,
-        ``,
-        `*Cliente:* ${name}`,
-        `*CPF:* ${cpf}`,
-        `*WhatsApp:* ${phone}`,
-        `*Endereço:* ${street}, ${number}${complement ? ` - ${complement}` : ""}, ${neighborhood}, ${city}/${stateUf} — CEP ${cep}`,
-      ]
-        .filter(Boolean)
-        .join("\n");
+        const itemsText = items
+          .map(
+            (i) =>
+              `• ${i.quantity}x ${i.product.name} (${formatVariantLabel(i.variant)}) — ${formatBRL((i.variant.price_override ?? i.product.price) * i.quantity)}`
+          )
+          .join("\n");
 
-      const url = `https://wa.me/${cleanDigits(settings.whatsapp_number)}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+        const msg = [
+          `Olá, *${settings.store_name}*! Acabei de fazer meu pedido no site:`,
+          protocol ? `*Protocolo:* ${protocol}` : null,
+          ``,
+          `*Itens:*`,
+          itemsText,
+          ``,
+          appliedCoupon ? `*Cupom:* ${appliedCoupon.code} (-${formatBRL(couponDiscount)})` : null,
+          `*Frete:* ${chosenShipping?.name} (${shippingCost === 0 ? "Grátis" : formatBRL(shippingCost)})`,
+          `*Total:* ${formatBRL(afterCoupon + shippingCost)} (ou ${formatBRL(pixPrice + shippingCost)} no Pix com ${settings.pix_discount_percent}% OFF)`,
+          ``,
+          `*Cliente:* ${name}`,
+          `*CPF:* ${cpf}`,
+          `*WhatsApp:* ${phone}`,
+          `*Endereço:* ${street}, ${number}${complement ? ` - ${complement}` : ""}, ${neighborhood}, ${city}/${stateUf} — CEP ${cep}`,
+          ``,
+          `Pode me enviar a chave Pix ou link de pagamento?`,
+        ]
+          .filter((line) => line !== null)
+          .join("\n");
+
+        const url = `https://wa.me/${cleanDigits(settings.whatsapp_number)}?text=${encodeURIComponent(msg)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+
+        if (res.ok && data?.order?.id) {
+          clearCart();
+          router.push(`/pedido/${data.order.id}`);
+        }
+      } catch {
+        setError("Erro ao registrar pedido pelo WhatsApp. Tente novamente.");
+      } finally {
+        setSubmitting(false);
+      }
       return;
     }
 

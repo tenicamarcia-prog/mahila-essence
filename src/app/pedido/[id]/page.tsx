@@ -12,11 +12,14 @@ import {
   Loader2,
   Sparkles,
   Package,
+  MessageCircle,
 } from "lucide-react";
 import { Order, ORDER_STATUS_LABELS } from "@/types";
-import { formatBRL } from "@/lib/format";
+import { cleanDigits, formatBRL } from "@/lib/format";
+import { useStore } from "@/context/StoreContext";
 
 export default function PedidoConfirmacaoPage() {
+  const { settings } = useStore();
   const params = useParams<{ id: string }>();
   const orderId = params?.id;
 
@@ -128,6 +131,11 @@ export default function PedidoConfirmacaoPage() {
     order.status === "PAGO" ||
     order.status === "ENVIADO" ||
     order.status === "ENTREGUE";
+  const isDirectPix = Boolean(order.asaas_payment_id?.startsWith("pix_direct_"));
+  const isWhatsappOrder = order.payment_method === "whatsapp";
+  const whatsappProofUrl = `https://wa.me/${cleanDigits(settings.whatsapp_number)}?text=${encodeURIComponent(
+    `Olá, ${settings.store_name}! Segue o comprovante / atendimento do meu pedido *${order.protocol}* (${order.customer_name}) no valor de *${formatBRL(order.total)}*.`
+  )}`;
   const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
   const secs = String(remainingSeconds % 60).padStart(2, "0");
 
@@ -154,12 +162,20 @@ export default function PedidoConfirmacaoPage() {
             Protocolo {order.protocol}
           </p>
           <h1 className="font-serif-display text-3xl sm:text-4xl font-semibold mt-1">
-            {isPaid ? "Pagamento Confirmado!" : "Aguardando Pagamento Pix"}
+            {isPaid
+              ? "Pagamento Confirmado!"
+              : isWhatsappOrder
+                ? "Pedido Registrado via WhatsApp!"
+                : "Aguardando Pagamento Pix"}
           </h1>
           <p className="text-sm text-muted-brand mt-2">
             {isPaid
               ? "Recebemos seu pagamento! Nossa equipe já está preparando seu pedido em embalagem 100% discreta."
-              : "Escaneie o QR Code ou copie o código Pix abaixo. A confirmação acontece automaticamente em segundos."}
+              : isWhatsappOrder
+                ? "Seu pedido já está reservado no nosso sistema! Nossa equipe enviará a chave Pix pelo WhatsApp para concluir."
+                : isDirectPix
+                  ? "Escaneie o QR Code ou copie o código Pix abaixo e envie o comprovante no nosso WhatsApp para agilizar o envio."
+                  : "Escaneie o QR Code ou copie o código Pix abaixo. A confirmação acontece automaticamente em segundos."}
           </p>
         </div>
 
@@ -229,6 +245,18 @@ export default function PedidoConfirmacaoPage() {
                 {copied ? "Código Copiado!" : "Copiar Código Pix"}
               </button>
 
+              {isDirectPix && (
+                <a
+                  href={whatsappProofUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-2 transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Enviar Comprovante no WhatsApp
+                </a>
+              )}
+
               {order.asaas_payment_id?.startsWith("pay_sandbox_") && (
                 <button
                   type="button"
@@ -244,6 +272,25 @@ export default function PedidoConfirmacaoPage() {
               )}
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Ação WhatsApp quando pedido foi feito via WhatsApp */}
+      {!isPaid && isWhatsappOrder && (
+        <div className="surface-card rounded-3xl p-6 text-center space-y-4">
+          <p className="text-sm text-muted-brand">
+            Caso o WhatsApp não tenha aberto automaticamente, clique abaixo para
+            falar com nossa equipe e receber a chave Pix:
+          </p>
+          <a
+            href={whatsappProofUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs uppercase tracking-wider font-semibold transition-colors"
+          >
+            <MessageCircle className="w-4 h-4" />
+            Abrir WhatsApp da Loja
+          </a>
         </div>
       )}
 

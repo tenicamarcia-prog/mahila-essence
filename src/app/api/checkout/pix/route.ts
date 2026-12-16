@@ -68,6 +68,13 @@ export async function POST(req: NextRequest) {
       protocol,
       amount: total,
       customer,
+      directPix: settings.direct_pix_key
+        ? {
+            key: settings.direct_pix_key,
+            holder: settings.direct_pix_holder || settings.store_name,
+            city: settings.direct_pix_city || settings.origin_city || "SAO PAULO",
+          }
+        : undefined,
     });
 
     const order = await createOrder({

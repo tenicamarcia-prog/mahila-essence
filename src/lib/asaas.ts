@@ -1,12 +1,13 @@
 import QRCode from "qrcode";
 import { cleanDigits } from "./format";
+import { generateDirectPixBRCode } from "./pix-brcode";
 
 export interface AsaasPixResult {
   paymentId: string;
   qrCodeBase64: string;
   copyPaste: string;
   expiresAt: string;
-  mode: "asaas_production" | "asaas_sandbox" | "demo_sandbox";
+  mode: "asaas_production" | "asaas_sandbox" | "direct_pix" | "demo_sandbox";
 }
 
 function getAsaasBaseUrl(): string {
@@ -83,6 +84,11 @@ export async function createAsaasPixCharge(params: {
     cpf: string;
     phone: string;
   };
+  directPix?: {
+    key: string;
+    holder: string;
+    city: string;
+  };
 }): Promise<AsaasPixResult> {
   const expiresAt = new Date(Date.now() + 30 * 60 * 1000).toISOString();
 
@@ -138,7 +144,33 @@ export async function createAsaasPixCharge(params: {
     };
   }
 
-  // Fallback funcional de demonstração para desenvolvimento local sem ASAAS_API_KEY
+  // 2. Pix Direto da Loja (BR Code EMV oficial, taxa zero, direto para a chave cadastrada no /admin)
+  if (params.directPix?.key && params.directPix.key.trim().length > 3) {
+    const copyPaste = generateDirectPixBRCode({
+      pixKey: params.directPix.key.trim(),
+      merchantName: params.directPix.holder || "MAHILA ESSENCE",
+      merchantCity: params.directPix.city || "SAO PAULO",
+      amount: params.amount,
+      txid: params.protocol,
+    });
+    const qrCodeBase64 = await QRCode.toDataURL(copyPaste, {
+      width: 300,
+      margin: 2,
+      color: {
+        dark: "#4A3525",
+        light: "#FAF6F2",
+      },
+    });
+    return {
+      paymentId: `pix_direct_${Date.now()}`,
+      qrCodeBase64,
+      copyPaste,
+      expiresAt,
+      mode: "direct_pix",
+    };
+  }
+
+  // 3. Fallback funcional de demonstração para desenvolvimento local sem ASAAS_API_KEY
   const copyPaste = buildDemoPixPayload(params.protocol, params.amount);
   const qrCodeBase64 = await QRCode.toDataURL(copyPaste, {
     width: 300,
