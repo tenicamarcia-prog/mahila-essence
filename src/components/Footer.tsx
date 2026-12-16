@@ -1,0 +1,144 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { Instagram, Lock, ShieldCheck, Truck, CreditCard } from "lucide-react";
+import { BrandLogo } from "./BrandLogo";
+import { useStore } from "@/context/StoreContext";
+import { formatBRL } from "@/lib/format";
+
+export function Footer() {
+  const { settings } = useStore();
+  const instaClean = settings.instagram_handle.replace(/^@/, "");
+
+  return (
+    <footer className="mt-20 border-t border-brand bg-[#F2E9E1]/70 dark:bg-[#201610] no-print">
+      {/* Selos de confiança */}
+      <div className="border-b border-brand">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="flex items-start gap-3">
+            <Lock className="w-5 h-5 text-[#8C6239] shrink-0 mt-0.5" />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider">
+                Embalagem 100% Discreta
+              </p>
+              <p className="text-xs text-muted-brand mt-0.5">
+                Caixa parda lacrada, sem logos ou menção ao conteúdo.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <Truck className="w-5 h-5 text-[#8C6239] shrink-0 mt-0.5" />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider">
+                Envio para Todo o Brasil
+              </p>
+              <p className="text-xs text-muted-brand mt-0.5">
+                {settings.free_shipping_threshold > 0
+                  ? `Frete grátis PAC acima de ${formatBRL(settings.free_shipping_threshold)} com rastreio.`
+                  : "Envio via PAC e SEDEX com rastreio em tempo real."}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <CreditCard className="w-5 h-5 text-[#8C6239] shrink-0 mt-0.5" />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider">
+                {settings.pix_discount_percent}% OFF no Pix • {settings.max_installments}x no Cartão
+              </p>
+              <p className="text-xs text-muted-brand mt-0.5">
+                Aprovação instantânea e extrato discreto.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <ShieldCheck className="w-5 h-5 text-[#8C6239] shrink-0 mt-0.5" />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider">
+                Curadoria Hipoalergênica
+              </p>
+              <p className="text-xs text-muted-brand mt-0.5">
+                Rendas francesas, silicone grau médico e fórmulas testadas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Links principais */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-10">
+        <div className="md:col-span-2 space-y-4">
+          <BrandLogo size="md" showText />
+          <p className="text-sm text-muted-brand max-w-md leading-relaxed">
+            Boutique sensorial dedicada ao autocuidado, autoestima e prazer com
+            elegância. Peças selecionadas para você celebrar a sua essência em
+            cada detalhe.
+          </p>
+          <a
+            href={`https://instagram.com/${instaClean}`}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#8C6239] hover:underline"
+          >
+            <Instagram className="w-4 h-4" />
+            {settings.instagram_handle}
+          </a>
+        </div>
+
+        <div>
+          <h4 className="font-serif-display text-lg font-semibold mb-4">
+            Coleções
+          </h4>
+          <ul className="space-y-2.5 text-sm text-muted-brand">
+            <li>
+              <Link href="/catalogo?categoria=lingeries" className="hover:text-[#8C6239]">
+                Lingeries Autorais
+              </Link>
+            </li>
+            <li>
+              <Link href="/catalogo?categoria=vibradores" className="hover:text-[#8C6239]">
+                Vibradores & Bem-estar
+              </Link>
+            </li>
+            <li>
+              <Link href="/catalogo?categoria=perfumaria" className="hover:text-[#8C6239]">
+                Perfumaria & Cosméticos
+              </Link>
+            </li>
+            <li>
+              <Link href="/catalogo?categoria=acessorios" className="hover:text-[#8C6239]">
+                Acessórios Sensoriais
+              </Link>
+            </li>
+            <li>
+              <Link href="/catalogo?categoria=kits" className="hover:text-[#8C6239]">
+                Kits & Presentes
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="font-serif-display text-lg font-semibold mb-4">
+            Atendimento
+          </h4>
+          <ul className="space-y-2.5 text-sm text-muted-brand">
+            <li>Envio para todo o Brasil</li>
+            <li>Embalagem 100% discreta</li>
+            {settings.contact_email && <li>{settings.contact_email}</li>}
+            {settings.hero_coupon_code && (
+              <li>
+                Cupom primeira compra:{" "}
+                <strong className="text-[#8C6239]">{settings.hero_coupon_code}</strong>
+              </li>
+            )}
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-brand py-5 px-4 text-center text-xs text-muted-brand">
+        © {new Date().getFullYear()} {settings.store_name} • Todos os direitos reservados • Venda proibida para menores de 18 anos.
+      </div>
+    </footer>
+  );
+}
