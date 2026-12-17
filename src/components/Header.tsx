@@ -51,8 +51,9 @@ export function Header() {
 
       {/* Navegação principal */}
       <div className="backdrop-blur-md bg-[#FAF6F2]/92 dark:bg-[#18110D]/92 border-b border-brand">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-20 flex items-center justify-between gap-2 sm:gap-4">
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        {/* Linha 1: Logo + Ações */}
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               onClick={() => setMobileMenuOpen((v) => !v)}
               className="lg:hidden p-2 rounded-lg hover:bg-[#F2E9E1] dark:hover:bg-[#241A14]"
@@ -61,24 +62,12 @@ export function Header() {
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
 
-            <Link href="/" aria-label="Mahila Essence Home">
+            <Link href="/" aria-label="Mahila Essence Home" className="shrink-0">
               <BrandLogo size="md" showText />
             </Link>
           </div>
 
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-xs uppercase tracking-[0.14em] font-medium hover:text-[#8C6239] transition-colors whitespace-nowrap"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               onClick={() => setSearchOpen((v) => !v)}
               className="p-2.5 rounded-full hover:bg-[#F2E9E1] dark:hover:bg-[#241A14] transition-colors cursor-pointer"
@@ -115,6 +104,19 @@ export function Header() {
             </button>
           </div>
         </div>
+
+        {/* Linha 2 (Desktop): Categorias centralizadas sem sobreposição */}
+        <nav className="hidden lg:flex items-center justify-center gap-8 border-t border-brand/60 py-2.5 px-6">
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-[11px] uppercase tracking-[0.18em] font-medium hover:text-[#8C6239] transition-colors whitespace-nowrap"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
 
         {/* Barra de busca expansível */}
         {searchOpen && (
