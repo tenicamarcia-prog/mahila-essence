@@ -41,18 +41,18 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 no-print">
-      {/* Barra superior fixa de discrição */}
-      <div className="bg-[#4A3525] text-[#FAF6F2] text-[11px] sm:text-xs py-2 px-4 text-center tracking-wide">
+      {/* Barra superior fixa de discrição — estilo boutique suave */}
+      <div className="bg-[#F2E9E1] dark:bg-[#241A14] text-[#4A3525] dark:text-[#F5ECE4] border-b border-brand text-[10.5px] sm:text-[11px] py-2 px-4 text-center uppercase tracking-[0.18em] font-medium">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-2">
-          <Lock className="w-3.5 h-3.5 text-[#D9B48F] shrink-0" />
+          <Lock className="w-3 h-3 text-[#8C6239] shrink-0" />
           <span>{settings.top_bar_text}</span>
         </div>
       </div>
 
       {/* Navegação principal */}
-      <div className="backdrop-blur-md bg-[#FAF6F2]/92 dark:bg-[#18110D]/92 border-b border-brand">
-        {/* Linha 1: Logo + Ações */}
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <div className="backdrop-blur-md bg-[#FAF6F2]/95 dark:bg-[#18110D]/95 border-b border-brand">
+        {/* Linha 1: Logo + Menu (em telas xl+) + Ações */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               onClick={() => setMobileMenuOpen((v) => !v)}
@@ -67,13 +67,40 @@ export function Header() {
             </Link>
           </div>
 
+          {/* Menu em linha única para telas largas (xl+) — idêntico ao layout editorial */}
+          <nav className="hidden xl:flex items-center justify-center gap-5">
+            {NAV_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-[11px] uppercase tracking-[0.13em] font-medium text-[#4A3525]/90 dark:text-[#F5ECE4]/90 hover:text-[#8C6239] transition-colors whitespace-nowrap"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               onClick={() => setSearchOpen((v) => !v)}
               className="p-2.5 rounded-full hover:bg-[#F2E9E1] dark:hover:bg-[#241A14] transition-colors cursor-pointer"
               aria-label="Buscar produtos"
             >
-              <Search className="w-4 h-4 sm:w-5 sm:h-5" />
+              <Search className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+            </button>
+
+            <button
+              onClick={openCart}
+              className="relative flex items-center gap-2 py-2 px-4 rounded-full bg-[#FAF6F2] dark:bg-[#241A14] border border-[#4A3525]/25 dark:border-brand hover:border-[#8C6239] transition-colors cursor-pointer"
+              aria-label="Abrir sacola"
+            >
+              <ShoppingBag className="w-4 h-4 text-[#4A3525] dark:text-[#D9B48F]" />
+              <span className="hidden sm:inline text-xs font-medium">Sacola</span>
+              {itemCount > 0 && (
+                <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[#8C6239] text-[#FAF6F2] text-[10px] font-semibold flex items-center justify-center">
+                  {itemCount}
+                </span>
+              )}
             </button>
 
             <button
@@ -83,35 +110,21 @@ export function Header() {
               title={darkMode ? "Modo claro" : "Modo escuro"}
             >
               {darkMode ? (
-                <Sun className="w-4 h-4 sm:w-5 sm:h-5 text-[#D9B48F]" />
+                <Sun className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#D9B48F]" />
               ) : (
-                <Moon className="w-4 h-4 sm:w-5 sm:h-5" />
-              )}
-            </button>
-
-            <button
-              onClick={openCart}
-              className="relative flex items-center gap-2 py-2 px-3.5 rounded-full bg-[#F2E9E1] dark:bg-[#241A14] border border-brand hover:border-[#8C6239] transition-colors cursor-pointer"
-              aria-label="Abrir sacola"
-            >
-              <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 text-[#8C6239]" />
-              <span className="hidden sm:inline text-xs font-medium">Sacola</span>
-              {itemCount > 0 && (
-                <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-[#8C6239] text-[#FAF6F2] text-[11px] font-semibold flex items-center justify-center">
-                  {itemCount}
-                </span>
+                <Moon className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
               )}
             </button>
           </div>
         </div>
 
-        {/* Linha 2 (Desktop): Categorias centralizadas sem sobreposição */}
-        <nav className="hidden lg:flex items-center justify-center gap-8 border-t border-brand/60 py-2.5 px-6">
+        {/* Linha 2 (apenas notebooks lg 1024px–1279px para garantir zero sobreposição) */}
+        <nav className="hidden lg:flex xl:hidden items-center justify-center gap-6 border-t border-brand/60 py-2.5 px-6">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-[11px] uppercase tracking-[0.18em] font-medium hover:text-[#8C6239] transition-colors whitespace-nowrap"
+              className="text-[11px] uppercase tracking-[0.15em] font-medium hover:text-[#8C6239] transition-colors whitespace-nowrap"
             >
               {item.label}
             </Link>

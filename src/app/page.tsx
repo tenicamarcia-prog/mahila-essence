@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  Lock,
+  Check,
   Sparkles,
   Heart,
   Flame,
@@ -110,87 +110,82 @@ export default async function HomePage() {
 
   return (
     <div>
-      {/* HERO BANNER */}
+      {/* HERO BANNER — Destaque Lingerie Limpo e Editorial */}
       <section className="relative overflow-hidden border-b border-brand">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F2E9E1] dark:bg-[#241A14] border border-brand text-[11px] uppercase tracking-[0.22em] text-[#8C6239] font-medium">
-              <Flame className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F2E9E1] dark:bg-[#241A14] border border-brand text-[11px] uppercase tracking-[0.22em] text-[#8C6239] font-medium">
+              <Sparkles className="w-3.5 h-3.5" />
               {settings.hero_badge}
             </div>
 
-            <h1 className="font-serif-display text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.04] tracking-tight">
+            <h1 className="font-serif-display text-5xl sm:text-6xl lg:text-[68px] font-semibold leading-[1.03] tracking-tight text-[#4A3525] dark:text-[#F5ECE4]">
               {settings.hero_title}{" "}
-              <span className="italic text-[#8C6239]">
+              <span className="italic font-normal text-[#8C6239]">
                 {settings.hero_highlight}
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-muted-brand leading-relaxed max-w-xl">
+            <p className="text-base sm:text-[17px] text-muted-brand leading-relaxed max-w-lg">
               {settings.hero_subtitle}
             </p>
 
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap gap-3.5 pt-2">
               <Link
                 href="/catalogo?categoria=lingeries"
-                className="btn-bronze px-7 py-4 rounded-xl text-xs uppercase tracking-[0.18em] font-semibold inline-flex items-center gap-2"
+                className="bg-[#4A3525] hover:bg-[#3A281B] dark:bg-[#C49668] dark:hover:bg-[#D9B48F] text-[#FAF6F2] dark:text-[#18110D] px-8 py-4 rounded-xl text-xs uppercase tracking-[0.18em] font-semibold inline-flex items-center gap-2.5 shadow-md transition-all"
               >
                 Coleção Lingerie
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/catalogo?categoria=sex_shop"
-                className="px-7 py-4 rounded-xl border border-[#8C6239] text-[#8C6239] hover:bg-[#8C6239] hover:text-[#FAF6F2] transition-colors text-xs uppercase tracking-[0.18em] font-semibold"
+                className="px-8 py-4 rounded-xl border border-[#4A3525]/35 dark:border-[#C49668]/50 text-[#4A3525] dark:text-[#F5ECE4] hover:bg-[#F2E9E1] dark:hover:bg-[#241A14] transition-colors text-xs uppercase tracking-[0.18em] font-semibold"
               >
                 Explorar Sex Shop
               </Link>
             </div>
 
-            <div className="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-brand">
-              <span className="flex items-center gap-1.5">
-                <Lock className="w-3.5 h-3.5 text-[#8C6239]" />
-                Caixa parda sem identificação
+            <div className="pt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-brand">
+              <span className="inline-flex items-center gap-1">
+                <Check className="w-3.5 h-3.5 text-[#8C6239]" />
+                Sigilo Absoluto
               </span>
-              <span>• {settings.pix_discount_percent}% OFF automático no Pix</span>
-              {settings.free_shipping_threshold > 0 && (
-                <span>
-                  • Frete grátis acima de{" "}
-                  {formatBRL(settings.free_shipping_threshold)}
-                </span>
-              )}
+              <span>•</span>
+              <span className="inline-flex items-center gap-1">
+                <Check className="w-3.5 h-3.5 text-[#8C6239]" />
+                Entrega Discreta
+              </span>
+              <span>•</span>
+              <span className="inline-flex items-center gap-1">
+                <Check className="w-3.5 h-3.5 text-[#8C6239]" />
+                Curadoria Premium
+              </span>
+              <span>•</span>
+              <span className="inline-flex items-center gap-1 font-medium text-[#4A3525] dark:text-[#F5ECE4]">
+                4.9 <Star className="w-3 h-3 text-[#8C6239] fill-[#8C6239]" /> Avaliações
+              </span>
             </div>
           </div>
 
+          {/* Foto da Lingerie em Destaque Absoluto (limpa, sem texto por cima) */}
           <div className="lg:col-span-6">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-[#8C6239]/20 aspect-[4/3] lg:aspect-[5/4]">
+            <Link
+              href="/catalogo?categoria=lingeries"
+              className="group block relative rounded-3xl overflow-hidden shadow-2xl border border-[#8C6239]/15 aspect-[4/3.6] bg-[#F2E9E1]"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={settings.hero_image_url || "/images/hero-editorial.jpg"}
-                alt={settings.store_name}
-                className="w-full h-full object-cover"
+                src={
+                  settings.hero_image_url &&
+                  settings.hero_image_url !== "/images/hero-editorial.jpg"
+                    ? settings.hero_image_url
+                    : "/images/lingeries/scarlet-1.jpg"
+                }
+                alt="Coleção Lingerie Mahila Essence"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#4A3525]/60 via-transparent to-transparent" />
-              {settings.hero_coupon_code && (
-                <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-[#FAF6F2]">
-                  <div>
-                    <p className="text-[11px] uppercase tracking-[0.25em] text-[#F2E9E1]/90">
-                      {settings.hero_coupon_label}
-                    </p>
-                    <p className="font-serif-display text-2xl sm:text-3xl font-medium">
-                      Use o cupom{" "}
-                      <span className="underline">
-                        {settings.hero_coupon_code}
-                      </span>
-                    </p>
-                  </div>
-                  {settings.hero_coupon_badge && (
-                    <span className="hidden sm:inline-block px-3.5 py-1.5 rounded-full bg-[#FAF6F2]/90 text-[#4A3525] text-xs font-semibold">
-                      {settings.hero_coupon_badge}
-                    </span>
-                  )}
-                </div>
-              )}
-            </div>
+            </Link>
           </div>
         </div>
       </section>

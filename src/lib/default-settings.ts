@@ -8,13 +8,13 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   whatsapp_number: process.env.NEXT_PUBLIC_STORE_WHATSAPP || "5591984538506",
   contact_email: "mahilaessence2026@gmail.com",
   top_bar_text:
-    "Envio para todo o Brasil • Embalagem 100% discreta sem identificação externa",
+    "FRETE GRÁTIS EM COMPRAS ACIMA DE R$ 249 • ENVIOS COM SIGILO ABSOLUTO",
   hero_badge: "Boutique Sensorial • @mahila.essence",
   hero_title: "O prazer de se sentir",
   hero_highlight: "você.",
   hero_subtitle:
     "Lingeries autorais, Victoria's Secret, Linha Noite, Acessórios, Vibradores e Sex Shop selecionados para celebrar sua autoestima. Entregamos em todo o Brasil com sigilo absoluto.",
-  hero_image_url: "/images/hero-editorial.jpg",
+  hero_image_url: "/images/lingeries/scarlet-1.jpg",
   hero_coupon_label: "Primeira Compra",
   hero_coupon_code: "MAHILA10",
   hero_coupon_badge: "10% OFF",
