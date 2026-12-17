@@ -23,14 +23,13 @@ export function BrandLogo({ size = "md", showText = true }: BrandLogoProps) {
     <div className="inline-flex items-center gap-3 select-none shrink-0">
       {!imgFailed && settings.logo_url ? (
         <div
-          className={`${dims} relative rounded-full overflow-hidden border border-[#8C6239]/45 bg-[#FAF6F2] shrink-0 shadow-sm ring-1 ring-[#4A3525]/10`}
+          className={`${dims} relative rounded-full overflow-hidden border border-[#8C6239]/40 bg-[#F6EFE8] shrink-0 shadow-sm`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={settings.logo_url}
             alt={settings.store_name}
-            className="h-full w-full object-contain scale-[1.08]"
-            style={{ imageRendering: "auto" }}
+            className="h-full w-full object-cover object-center"
             onError={() => setImgFailed(true)}
           />
         </div>
