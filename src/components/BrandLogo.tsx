@@ -14,16 +14,16 @@ export function BrandLogo({ size = "md", showText = true }: BrandLogoProps) {
 
   const dims =
     size === "sm"
-      ? "h-10 w-10"
+      ? "h-11 w-11"
       : size === "lg"
         ? "h-24 w-24"
-        : "h-12 w-12 sm:h-14 sm:w-14";
+        : "h-14 w-14 sm:h-16 sm:w-16";
 
   return (
     <div className="inline-flex items-center gap-3 select-none shrink-0">
       {!imgFailed && settings.logo_url ? (
         <div
-          className={`${dims} relative rounded-full overflow-hidden border border-[#8C6239]/40 bg-[#F6EFE8] shrink-0 shadow-sm`}
+          className={`${dims} relative rounded-full overflow-hidden bg-[#F7F1E9] shrink-0 shadow-sm`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
