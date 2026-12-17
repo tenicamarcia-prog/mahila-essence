@@ -9,10 +9,12 @@ import {
   Moon,
   Crown,
   Gem,
+  Star,
 } from "lucide-react";
 import { getAllProducts, getStoreSettings } from "@/lib/db";
 import { ProductCard } from "@/components/ProductCard";
-import { formatBRL } from "@/lib/format";
+import { calcInstallment, calcPixPrice, formatBRL } from "@/lib/format";
+import { Product } from "@/types";
 
 export const dynamic = "force-dynamic";
 
@@ -55,14 +57,56 @@ const HIGHLIGHTS = [
   },
 ];
 
+function prioritizeRealPhotos(list: Product[]): Product[] {
+  return [...list].sort((a, b) => {
+    const aReal =
+      a.images[0]?.includes("/lingeries/") || a.images[0]?.includes("/sexshop/")
+        ? 1
+        : 0;
+    const bReal =
+      b.images[0]?.includes("/lingeries/") || b.images[0]?.includes("/sexshop/")
+        ? 1
+        : 0;
+    if (bReal !== aReal) return bReal - aReal;
+    return Number(b.best_seller) - Number(a.best_seller);
+  });
+}
+
 export default async function HomePage() {
-  const [products, settings] = await Promise.all([
+  const [rawProducts, settings] = await Promise.all([
     getAllProducts(),
     getStoreSettings(),
   ]);
-  const featuredList = products.filter((p) => p.featured);
-  const featured = (featuredList.length > 0 ? featuredList : products).slice(0, 8);
-  const bestSellers = products.filter((p) => p.best_seller).slice(0, 4);
+
+  const products = prioritizeRealPhotos(rawProducts);
+
+  // Peça Desejo em destaque editorial (1 produto principal)
+  const spotlight =
+    products.find((p) => p.slug === "conjunto-corset-rubi-renda-tule") ||
+    products.find((p) => p.featured) ||
+    products[0];
+
+  // Curadoria 1: Lingeries que Encantam (apenas 4 peças selecionadas)
+  const lingerieShowcase = products
+    .filter((p) => p.category === "lingeries" && p.id !== spotlight?.id)
+    .slice(0, 4);
+
+  // Curadoria 2: Sex Shop, Vibradores & Acessórios (apenas 4 peças selecionadas)
+  const sexShopShowcase = products
+    .filter(
+      (p) =>
+        p.category !== "lingeries" &&
+        p.id !== spotlight?.id &&
+        (p.best_seller || p.featured)
+    )
+    .slice(0, 4);
+
+  const fallbackSexShop =
+    sexShopShowcase.length >= 4
+      ? sexShopShowcase
+      : products
+          .filter((p) => p.category !== "lingeries" && p.id !== spotlight?.id)
+          .slice(0, 4);
 
   return (
     <div>
@@ -110,7 +154,8 @@ export default async function HomePage() {
               <span>• {settings.pix_discount_percent}% OFF automático no Pix</span>
               {settings.free_shipping_threshold > 0 && (
                 <span>
-                  • Frete grátis acima de {formatBRL(settings.free_shipping_threshold)}
+                  • Frete grátis acima de{" "}
+                  {formatBRL(settings.free_shipping_threshold)}
                 </span>
               )}
             </div>
@@ -132,7 +177,10 @@ export default async function HomePage() {
                       {settings.hero_coupon_label}
                     </p>
                     <p className="font-serif-display text-2xl sm:text-3xl font-medium">
-                      Use o cupom <span className="underline">{settings.hero_coupon_code}</span>
+                      Use o cupom{" "}
+                      <span className="underline">
+                        {settings.hero_coupon_code}
+                      </span>
                     </p>
                   </div>
                   {settings.hero_coupon_badge && (
@@ -147,9 +195,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ATALHOS CIRCULARES ESTILO DESTAQUES */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
-        <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-10">
+      {/* ATALHOS CIRCULARES DE CATEGORIAS */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+        <div className="flex items-center justify-start sm:justify-center gap-6 sm:gap-9 overflow-x-auto pb-2">
           {HIGHLIGHTS.map((item) => {
             const Icon = item.icon;
             return (
@@ -180,39 +228,117 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* VITRINE DE DESTAQUES */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-        <div className="flex items-end justify-between mb-8">
-          <div>
-            <p className="text-xs uppercase tracking-[0.26em] text-[#8C6239] font-medium">
-              Curadoria Exclusiva
-            </p>
-            <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold mt-1">
-              Destaques da Boutique
-            </h2>
-          </div>
-          <Link
-            href="/catalogo"
-            className="text-xs uppercase tracking-[0.18em] text-[#8C6239] font-semibold inline-flex items-center gap-1.5 hover:underline"
-          >
-            Ver tudo
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
+      {/* PEÇA DESEJO EM DESTAQUE EDITORIAL */}
+      {spotlight && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+          <div className="surface-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-xl border border-[#8C6239]/20">
+            <div className="lg:col-span-6 relative aspect-[4/3] lg:aspect-auto min-h-[340px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={spotlight.images[0] || "/images/lingeries/corset-rubi-1.jpg"}
+                alt={spotlight.name}
+                className="w-full h-full object-cover"
+              />
+              <span className="absolute top-5 left-5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#4A3525]/90 text-[#FAF6F2] text-[11px] uppercase tracking-[0.2em] font-semibold backdrop-blur-xs">
+                <Star className="w-3.5 h-3.5 text-[#D9B48F] fill-[#D9B48F]" />
+                Peça Desejo da Semana
+              </span>
+            </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {featured.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
+            <div className="lg:col-span-6 p-8 sm:p-12 flex flex-col justify-center space-y-5">
+              <p className="text-xs uppercase tracking-[0.26em] text-[#8C6239] font-semibold">
+                Escolha das Clientes • Estoque Limitado
+              </p>
+              <h2 className="font-serif-display text-3xl sm:text-5xl font-semibold leading-tight">
+                {spotlight.name}
+              </h2>
+              <p className="text-sm sm:text-base text-muted-brand leading-relaxed">
+                {spotlight.description}
+              </p>
+
+              <div className="pt-2 space-y-1">
+                {spotlight.compare_at_price && (
+                  <p className="text-sm text-muted-brand line-through">
+                    De {formatBRL(spotlight.compare_at_price)}
+                  </p>
+                )}
+                <div className="flex items-baseline gap-2.5">
+                  <span className="text-3xl font-bold text-[#8C6239]">
+                    {formatBRL(
+                      calcPixPrice(
+                        spotlight.price,
+                        spotlight.pix_discount_percent
+                      )
+                    )}
+                  </span>
+                  <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#8C6239]/15 text-[#8C6239]">
+                    no Pix ({spotlight.pix_discount_percent}% OFF)
+                  </span>
+                </div>
+                <p className="text-xs text-muted-brand">
+                  ou {formatBRL(spotlight.price)} em até{" "}
+                  {settings.max_installments}x de{" "}
+                  {formatBRL(
+                    calcInstallment(spotlight.price, settings.max_installments)
+                  )}
+                </p>
+              </div>
+
+              <div className="pt-2 flex flex-wrap gap-3">
+                <Link
+                  href={`/produto/${spotlight.slug}`}
+                  className="btn-bronze px-8 py-4 rounded-xl text-xs uppercase tracking-[0.2em] font-semibold inline-flex items-center gap-2"
+                >
+                  Quero esta peça
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/catalogo"
+                  className="px-6 py-4 rounded-xl border border-brand hover:border-[#8C6239] text-xs uppercase tracking-[0.18em] font-medium transition-colors"
+                >
+                  Ver coleção completa
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* VITRINE CURADA 1: LINGERIES QUE ENCANTAM (APENAS 4 PEÇAS) */}
+      {lingerieShowcase.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+          <div className="flex items-end justify-between mb-8">
+            <div>
+              <p className="text-xs uppercase tracking-[0.26em] text-[#8C6239] font-medium">
+                Seleção Especial
+              </p>
+              <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold mt-1">
+                Lingeries que Despertam Desejo
+              </h2>
+            </div>
+            <Link
+              href="/catalogo?categoria=lingeries"
+              className="text-xs uppercase tracking-[0.18em] text-[#8C6239] font-semibold inline-flex items-center gap-1.5 hover:underline"
+            >
+              Ver todas as Lingeries
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {lingerieShowcase.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* BANNER EDITORIAL DE DISCRIÇÃO */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         <div className="surface-card rounded-3xl p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
             <p className="text-xs uppercase tracking-[0.26em] text-[#8C6239] font-medium">
-              Compromisso Mahila Essence
+              Compromisso {settings.store_name}
             </p>
             <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold">
               {settings.discretion_title}
@@ -238,32 +364,34 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* MAIS VENDIDOS */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-        <div className="flex items-end justify-between mb-8">
-          <div>
-            <p className="text-xs uppercase tracking-[0.26em] text-[#8C6239] font-medium">
-              Favoritos das Clientes
-            </p>
-            <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold mt-1">
-              Mais Vendidos
-            </h2>
+      {/* VITRINE CURADA 2: SEX SHOP & VIBRADORES (APENAS 4 PEÇAS) */}
+      {fallbackSexShop.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+          <div className="flex items-end justify-between mb-8">
+            <div>
+              <p className="text-xs uppercase tracking-[0.26em] text-[#8C6239] font-medium">
+                Favoritos das Clientes
+              </p>
+              <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold mt-1">
+                Mais Desejados • Sex Shop &amp; Vibradores
+              </h2>
+            </div>
+            <Link
+              href="/catalogo?categoria=sex_shop"
+              className="text-xs uppercase tracking-[0.18em] text-[#8C6239] font-semibold inline-flex items-center gap-1.5 hover:underline"
+            >
+              Explorar catálogo
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
-          <Link
-            href="/catalogo"
-            className="text-xs uppercase tracking-[0.18em] text-[#8C6239] font-semibold inline-flex items-center gap-1.5 hover:underline"
-          >
-            Explorar
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {bestSellers.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {fallbackSexShop.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
