@@ -10,7 +10,7 @@ import { cleanDigits, formatBRL } from "@/lib/format";
 export function Footer() {
   const { settings } = useStore();
   const instaClean = settings.instagram_handle.replace(/^@/, "");
-  const waPhone = cleanDigits(settings.whatsapp_number || "5591984538506");
+  const waPhone = cleanDigits(settings.whatsapp_number || "5591985375009");
   const waLink = `https://wa.me/${waPhone}?text=${encodeURIComponent(
     `Olá, ${settings.store_name}! Vim pelo site e gostaria de atendimento.`
   )}`;

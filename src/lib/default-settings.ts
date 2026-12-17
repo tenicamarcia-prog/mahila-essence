@@ -5,7 +5,7 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   slogan: "O prazer de se sentir você",
   logo_url: "/logo-mahila.png",
   instagram_handle: "@mahila.essence",
-  whatsapp_number: process.env.NEXT_PUBLIC_STORE_WHATSAPP || "5591984538506",
+  whatsapp_number: process.env.NEXT_PUBLIC_STORE_WHATSAPP || "5591985375009",
   contact_email: "mahilaessence2026@gmail.com",
   top_bar_text:
     "FRETE GRÁTIS EM COMPRAS ACIMA DE R$ 249 • ENVIOS COM SIGILO ABSOLUTO",

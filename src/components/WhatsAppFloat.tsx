@@ -13,7 +13,7 @@ export function WhatsAppFloat() {
   // Oculta no painel administrativo
   if (pathname?.startsWith("/admin")) return null;
 
-  const phone = cleanDigits(settings.whatsapp_number || "5591984538506");
+  const phone = cleanDigits(settings.whatsapp_number || "5591985375009");
   if (!phone) return null;
 
   const text = `Olá, ${settings.store_name}! Vim pelo site e gostaria de atendimento.`;
