@@ -78,7 +78,7 @@ export function Footer() {
             elegância. Peças selecionadas para você celebrar a sua essência em
             cada detalhe.
           </p>
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center gap-4 pt-1">
             <a
               href={`https://instagram.com/${instaClean}`}
               target="_blank"
@@ -92,10 +92,10 @@ export function Footer() {
               href={waLink}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-emerald-700 dark:text-emerald-400 hover:underline"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-semibold tracking-wide shadow-sm transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
-              WhatsApp
+              Chamar no WhatsApp
             </a>
           </div>
         </div>

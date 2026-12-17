@@ -5,7 +5,6 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { AgeGateModal } from "@/components/AgeGateModal";
-import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 
 export const metadata: Metadata = {
   title: "Mahila Essence — Lingeries & Sex Shop | O Prazer de se Sentir Você",
@@ -39,7 +38,6 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
           <CartDrawer />
-          <WhatsAppFloat />
         </StoreProvider>
       </body>
     </html>
