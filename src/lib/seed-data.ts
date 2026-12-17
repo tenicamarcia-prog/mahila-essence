@@ -91,7 +91,7 @@ export const SEED_PRODUCTS: Product[] = [
     subtitle: "Decote profundo com transparência estratégica e fecho inferior confortável",
     description:
       "Peça-desejo da coleção assinatura Mahila Essence. Combina cetim toque de seda champagne com recortes em tule ilusão que valorizam a silhueta tanto na intimidade quanto em produções noturnas sofisticadas.",
-    category: "lingeries",
+    category: "linha_noite",
     price: 269.0,
     compare_at_price: null,
     pix_discount_percent: 5,
@@ -252,7 +252,7 @@ export const SEED_PRODUCTS: Product[] = [
     subtitle: "Toque aveludado com efeito aquecimento suave • 120ml",
     description:
       "Formulação botânica premium com notas quentes de baunilha de Madagascar, âmbar dourado e toque de amêndoas doces. Desliza perfeitamente sobre a pele sem deixar resíduos oleosos e proporciona leve aquecimento ao sopro.",
-    category: "perfumaria",
+    category: "sex_shop",
     price: 119.9,
     compare_at_price: 139.9,
     pix_discount_percent: 5,
@@ -290,7 +290,7 @@ export const SEED_PRODUCTS: Product[] = [
     subtitle: "Cera vegetal morna que se transforma em elixir hidratante • 180g",
     description:
       "Acenda a vela por 15 minutos e transforme o ambiente com notas sofisticadas de sândalo, figo negro e jasmim. A cera 100% vegetal derrete em baixa temperatura, pronta para ser derramada suavemente sobre a pele.",
-    category: "perfumaria",
+    category: "sex_shop",
     price: 134.9,
     compare_at_price: null,
     pix_discount_percent: 5,
@@ -378,7 +378,7 @@ export const SEED_PRODUCTS: Product[] = [
     subtitle: "Vela Santal + Óleo Baunilha & Âmbar + Venda de Cetim em caixa rígida",
     description:
       "Nossa curadoria exclusiva para presentear ou celebrar momentos inesquecíveis. Acompanha caixa rígida artesanal com laço de gorgurão, cartão em branco para dedicatória e envio externo 100% discreto.",
-    category: "kits",
+    category: "sex_shop",
     price: 319.0,
     compare_at_price: 349.7,
     pix_discount_percent: 5,

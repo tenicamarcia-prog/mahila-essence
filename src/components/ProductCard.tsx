@@ -50,7 +50,7 @@ export function ProductCard({ product }: ProductCardProps) {
       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
         <div>
           <p className="text-[10px] uppercase tracking-[0.2em] text-[#8C6239] font-medium">
-            {CATEGORY_LABELS[product.category]}
+            {CATEGORY_LABELS[product.category] || "Sex Shop"}
           </p>
           <h3 className="font-serif-display text-xl font-semibold leading-snug mt-1 group-hover:text-[#8C6239] transition-colors line-clamp-2">
             {product.name}

@@ -18,10 +18,11 @@ CREATE TABLE IF NOT EXISTS public.products (
   category TEXT NOT NULL CHECK (
     category IN (
       'lingeries',
-      'vibradores',
-      'perfumaria',
+      'victoria_secret',
+      'sex_shop',
+      'linha_noite',
       'acessorios',
-      'kits'
+      'vibradores'
     )
   ),
   price NUMERIC(10, 2) NOT NULL CHECK (price >= 0),

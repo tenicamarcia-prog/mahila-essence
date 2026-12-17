@@ -16,10 +16,11 @@ const SIZES = ["P", "M", "G", "GG", "Único"];
 const CATEGORIES: Array<{ key: ProductCategory | "all"; label: string }> = [
   { key: "all", label: "Todas" },
   { key: "lingeries", label: CATEGORY_LABELS.lingeries },
-  { key: "vibradores", label: CATEGORY_LABELS.vibradores },
-  { key: "perfumaria", label: CATEGORY_LABELS.perfumaria },
+  { key: "victoria_secret", label: CATEGORY_LABELS.victoria_secret },
+  { key: "sex_shop", label: CATEGORY_LABELS.sex_shop },
+  { key: "linha_noite", label: CATEGORY_LABELS.linha_noite },
   { key: "acessorios", label: CATEGORY_LABELS.acessorios },
-  { key: "kits", label: CATEGORY_LABELS.kits },
+  { key: "vibradores", label: CATEGORY_LABELS.vibradores },
 ];
 
 export function CatalogClient({

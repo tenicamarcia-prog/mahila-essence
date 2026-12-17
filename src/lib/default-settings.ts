@@ -13,7 +13,7 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   hero_title: "O prazer de se sentir",
   hero_highlight: "você.",
   hero_subtitle:
-    "Lingeries em renda francesa, bem-estar íntimo e perfumaria sensorial selecionados para celebrar sua autoestima. Entregamos em todo o Brasil com sigilo absoluto.",
+    "Lingeries autorais, Victoria's Secret, Linha Noite, Acessórios, Vibradores e Sex Shop selecionados para celebrar sua autoestima. Entregamos em todo o Brasil com sigilo absoluto.",
   hero_image_url: "/images/hero-editorial.jpg",
   hero_coupon_label: "Primeira Compra",
   hero_coupon_code: "MAHILA10",

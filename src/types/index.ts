@@ -1,9 +1,10 @@
 export type ProductCategory =
   | "lingeries"
-  | "vibradores"
-  | "perfumaria"
+  | "victoria_secret"
+  | "sex_shop"
+  | "linha_noite"
   | "acessorios"
-  | "kits";
+  | "vibradores";
 
 export interface ProductVariant {
   id: string;
@@ -224,10 +225,11 @@ export const FINANCIAL_CATEGORY_LABELS: Record<FinancialCategory, string> = {
 
 export const CATEGORY_LABELS: Record<ProductCategory, string> = {
   lingeries: "Lingeries",
-  vibradores: "Vibradores",
-  perfumaria: "Perfumaria & Cosméticos",
+  victoria_secret: "Victoria's Secret",
+  sex_shop: "Sex Shop",
+  linha_noite: "Linha Noite",
   acessorios: "Acessórios",
-  kits: "Kits & Presentes",
+  vibradores: "Vibradores",
 };
 
 export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {

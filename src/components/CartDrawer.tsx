@@ -195,7 +195,8 @@ export function CartDrawer() {
                   Sua sacola está vazia
                 </p>
                 <p className="text-xs text-muted-brand mt-1">
-                  Explore nossas lingeries autorais, perfumaria e bem-estar.
+                  Explore nossas coleções de Lingeries, Victoria&apos;s Secret,
+                  Linha Noite, Sex Shop, Acessórios e Vibradores.
                 </p>
               </div>
               <Link

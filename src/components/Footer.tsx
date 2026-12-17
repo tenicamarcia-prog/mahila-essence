@@ -92,27 +92,32 @@ export function Footer() {
           <ul className="space-y-2.5 text-sm text-muted-brand">
             <li>
               <Link href="/catalogo?categoria=lingeries" className="hover:text-[#8C6239]">
-                Lingeries Autorais
+                Lingeries
               </Link>
             </li>
             <li>
-              <Link href="/catalogo?categoria=vibradores" className="hover:text-[#8C6239]">
-                Vibradores & Bem-estar
+              <Link href="/catalogo?categoria=victoria_secret" className="hover:text-[#8C6239]">
+                Victoria&apos;s Secret
               </Link>
             </li>
             <li>
-              <Link href="/catalogo?categoria=perfumaria" className="hover:text-[#8C6239]">
-                Perfumaria & Cosméticos
+              <Link href="/catalogo?categoria=sex_shop" className="hover:text-[#8C6239]">
+                Sex Shop
+              </Link>
+            </li>
+            <li>
+              <Link href="/catalogo?categoria=linha_noite" className="hover:text-[#8C6239]">
+                Linha Noite
               </Link>
             </li>
             <li>
               <Link href="/catalogo?categoria=acessorios" className="hover:text-[#8C6239]">
-                Acessórios Sensoriais
+                Acessórios
               </Link>
             </li>
             <li>
-              <Link href="/catalogo?categoria=kits" className="hover:text-[#8C6239]">
-                Kits & Presentes
+              <Link href="/catalogo?categoria=vibradores" className="hover:text-[#8C6239]">
+                Vibradores
               </Link>
             </li>
           </ul>

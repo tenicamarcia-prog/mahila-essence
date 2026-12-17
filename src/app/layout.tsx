@@ -9,7 +9,7 @@ import { AgeGateModal } from "@/components/AgeGateModal";
 export const metadata: Metadata = {
   title: "Mahila Essence — Lingeries & Sex Shop | O Prazer de se Sentir Você",
   description:
-    "Boutique sensorial de Lingeries, Vibradores, Perfumaria e Cosméticos Sensuais. Envio para todo o Brasil em embalagem 100% discreta.",
+    "Boutique sensorial de Lingeries, Victoria's Secret, Linha Noite, Sex Shop, Acessórios e Vibradores. Envio para todo o Brasil em embalagem 100% discreta.",
 };
 
 export default function RootLayout({

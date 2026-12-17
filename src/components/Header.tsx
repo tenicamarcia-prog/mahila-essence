@@ -18,9 +18,11 @@ import { useRouter } from "next/navigation";
 const NAV_LINKS = [
   { href: "/catalogo", label: "Catálogo" },
   { href: "/catalogo?categoria=lingeries", label: "Lingeries" },
+  { href: "/catalogo?categoria=victoria_secret", label: "Victoria's Secret" },
+  { href: "/catalogo?categoria=sex_shop", label: "Sex Shop" },
+  { href: "/catalogo?categoria=linha_noite", label: "Linha Noite" },
+  { href: "/catalogo?categoria=acessorios", label: "Acessórios" },
   { href: "/catalogo?categoria=vibradores", label: "Vibradores" },
-  { href: "/catalogo?categoria=perfumaria", label: "Perfumaria" },
-  { href: "/catalogo?categoria=kits", label: "Kits & Presentes" },
 ];
 
 export function Header() {

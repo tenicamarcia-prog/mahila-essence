@@ -4,11 +4,11 @@ import {
   ArrowRight,
   Lock,
   Sparkles,
-  Gift,
   Heart,
-  Droplets,
   Flame,
-  Percent,
+  Moon,
+  Crown,
+  Gem,
 } from "lucide-react";
 import { getAllProducts, getStoreSettings } from "@/lib/db";
 import { ProductCard } from "@/components/ProductCard";
@@ -24,28 +24,34 @@ const HIGHLIGHTS = [
     icon: Heart,
   },
   {
+    label: "Victoria's Secret",
+    href: "/catalogo?categoria=victoria_secret",
+    image: "/images/hero-editorial.jpg",
+    icon: Crown,
+  },
+  {
+    label: "Sex Shop",
+    href: "/catalogo?categoria=sex_shop",
+    image: "/images/sexshop/kit-bdsm-pink.jpg",
+    icon: Flame,
+  },
+  {
+    label: "Linha Noite",
+    href: "/catalogo?categoria=linha_noite",
+    image: "/images/lingeries/corset-cacau-1.jpg",
+    icon: Moon,
+  },
+  {
+    label: "Acessórios",
+    href: "/catalogo?categoria=acessorios",
+    image: "/images/sexshop/varinha-vidro.jpg",
+    icon: Gem,
+  },
+  {
     label: "Vibradores",
     href: "/catalogo?categoria=vibradores",
     image: "/images/sexshop/magic-rose-2.jpg",
     icon: Sparkles,
-  },
-  {
-    label: "Perfumaria",
-    href: "/catalogo?categoria=perfumaria",
-    image: "/images/sexshop/yummy-geis.jpg",
-    icon: Droplets,
-  },
-  {
-    label: "Kits & Presentes",
-    href: "/catalogo?categoria=kits",
-    image: "/images/sexshop/kit-bdsm-pink.jpg",
-    icon: Gift,
-  },
-  {
-    label: "Promoções",
-    href: "/catalogo?promo=true",
-    image: "/images/lingeries/corset-cacau-1.jpg",
-    icon: Percent,
   },
 ];
 
@@ -89,7 +95,7 @@ export default async function HomePage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                href="/catalogo?categoria=vibradores"
+                href="/catalogo?categoria=sex_shop"
                 className="px-7 py-4 rounded-xl border border-[#8C6239] text-[#8C6239] hover:bg-[#8C6239] hover:text-[#FAF6F2] transition-colors text-xs uppercase tracking-[0.18em] font-semibold"
               >
                 Explorar Sex Shop
@@ -217,10 +223,10 @@ export default async function HomePage() {
           </div>
           <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
             <Link
-              href="/catalogo?categoria=kits"
+              href="/catalogo?categoria=victoria_secret"
               className="btn-bronze px-6 py-4 rounded-xl text-xs uppercase tracking-[0.18em] font-semibold text-center"
             >
-              Conhecer Kits & Presentes
+              Conhecer Victoria&apos;s Secret
             </Link>
             <Link
               href="/catalogo"
