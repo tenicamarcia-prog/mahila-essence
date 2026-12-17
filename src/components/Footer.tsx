@@ -2,14 +2,18 @@
 
 import React from "react";
 import Link from "next/link";
-import { Instagram, Lock, ShieldCheck, Truck, CreditCard } from "lucide-react";
+import { Instagram, Lock, ShieldCheck, Truck, CreditCard, MessageCircle } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { useStore } from "@/context/StoreContext";
-import { formatBRL } from "@/lib/format";
+import { cleanDigits, formatBRL } from "@/lib/format";
 
 export function Footer() {
   const { settings } = useStore();
   const instaClean = settings.instagram_handle.replace(/^@/, "");
+  const waPhone = cleanDigits(settings.whatsapp_number || "5591984538506");
+  const waLink = `https://wa.me/${waPhone}?text=${encodeURIComponent(
+    `Olá, ${settings.store_name}! Vim pelo site e gostaria de atendimento.`
+  )}`;
 
   return (
     <footer className="mt-20 border-t border-brand bg-[#F2E9E1]/70 dark:bg-[#201610] no-print">
@@ -74,15 +78,26 @@ export function Footer() {
             elegância. Peças selecionadas para você celebrar a sua essência em
             cada detalhe.
           </p>
-          <a
-            href={`https://instagram.com/${instaClean}`}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#8C6239] hover:underline"
-          >
-            <Instagram className="w-4 h-4" />
-            {settings.instagram_handle}
-          </a>
+          <div className="flex flex-wrap items-center gap-5">
+            <a
+              href={`https://instagram.com/${instaClean}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#8C6239] hover:underline"
+            >
+              <Instagram className="w-4 h-4" />
+              {settings.instagram_handle}
+            </a>
+            <a
+              href={waLink}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-emerald-700 dark:text-emerald-400 hover:underline"
+            >
+              <MessageCircle className="w-4 h-4" />
+              WhatsApp
+            </a>
+          </div>
         </div>
 
         <div>
