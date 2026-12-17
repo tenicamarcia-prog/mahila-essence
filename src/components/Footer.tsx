@@ -143,8 +143,12 @@ export function Footer() {
             Atendimento
           </h4>
           <ul className="space-y-2.5 text-sm text-muted-brand">
-            <li>Envio para todo o Brasil</li>
-            <li>Embalagem 100% discreta</li>
+            <li>
+              <strong className="text-current">Endereço:</strong>{" "}
+              {settings.origin_address}, {settings.origin_city}/
+              {settings.origin_state} — CEP {settings.origin_cep}
+            </li>
+            <li>Envio para todo o Brasil • Embalagem 100% discreta</li>
             {settings.contact_email && <li>{settings.contact_email}</li>}
             {settings.hero_coupon_code && (
               <li>
