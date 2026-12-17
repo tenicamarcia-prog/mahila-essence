@@ -28,7 +28,7 @@ const HIGHLIGHTS = [
   {
     label: "Victoria's Secret",
     href: "/catalogo?categoria=victoria_secret",
-    image: "/images/hero-editorial.jpg",
+    image: "/images/victoria-secret/vs-strass-1.jpg",
     icon: Crown,
   },
   {
