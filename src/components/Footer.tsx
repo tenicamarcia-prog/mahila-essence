@@ -141,8 +141,13 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-brand py-5 px-4 text-center text-xs text-muted-brand">
-        © {new Date().getFullYear()} {settings.store_name} • Todos os direitos reservados • Venda proibida para menores de 18 anos.
+      <div className="border-t border-brand py-5 px-4 text-center text-xs text-muted-brand space-y-1">
+        <p className="font-medium text-[#4A3525] dark:text-[#F5ECE4] tracking-wide">
+          CEO Thamires Cavalcante
+        </p>
+        <p>
+          © {new Date().getFullYear()} {settings.store_name} • Todos os direitos reservados • Venda proibida para menores de 18 anos.
+        </p>
       </div>
     </footer>
   );
