@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { CATEGORY_LABELS, Product, ProductCategory } from "@/types";
 import { ProductCard } from "./ProductCard";
@@ -41,6 +41,13 @@ export function CatalogClient({
   const [maxPrice, setMaxPrice] = useState<number>(maxAvailablePrice);
   const [onlyPromo, setOnlyPromo] = useState<boolean>(initialPromo);
   const [sortBy, setSortBy] = useState<string>("featured");
+
+  // Sincroniza os filtros sempre que o cliente clicar em outra categoria/busca no menu do topo
+  useEffect(() => {
+    setCategory(initialCategory || "all");
+    setSearch(initialQuery || "");
+    setOnlyPromo(Boolean(initialPromo));
+  }, [initialCategory, initialQuery, initialPromo]);
 
   const availableColors = useMemo(() => {
     const map = new Map<string, string>();
